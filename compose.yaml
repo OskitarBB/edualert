@@ -1,0 +1,11 @@
+services:
+  edualert:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:8502:8501"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+    restart: unless-stopped

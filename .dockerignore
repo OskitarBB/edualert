@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!analysis.py
+!recommendations.py
+!datos_ejemplo.csv
+!test_analysis.py
+!test_app.py
+!test_recommendations.py

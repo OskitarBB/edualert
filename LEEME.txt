@@ -57,9 +57,40 @@ La clasificación sigue dependiendo de reglas. El docente revisa las sugerencias
 ESTADO
 Implementado: CSV, validación, automatización, panel, exportación y recomendaciones.
 API preparada y probada con respuestas HTTP simuladas; falta validación con saldo real.
-Pendiente: Docker, CI/CD, informe y presentación final.
+Docker validado localmente: construcción correcta, 13 pruebas aprobadas dentro
+del contenedor y servicio disponible en localhost:8502. CI preparado; falta
+su ejecución en GitHub después de aprobar y subir los cambios.
+Pendiente: validación real de API, informe y presentación final.
 La demostración NO es evidencia de uso real de IA para la rúbrica.
 
 DOCUMENTACIÓN CONSULTADA
 https://developers.openai.com/api/reference/resources/responses/methods/create
 https://developers.openai.com/api/docs/models/gpt-4.1-mini
+
+DOCKER (ETAPA 3)
+Requisito: Docker Desktop funcionando con contenedores Linux.
+Desde la carpeta del repositorio:
+  docker compose up --build -d
+Abre http://localhost:8502 (8501 queda disponible para desarrollo local).
+Consultar estado: docker compose ps
+Consultar registros: docker compose logs --tail 50
+Detener: docker compose down
+Después de modificar código, vuelve a ejecutar docker compose up --build -d.
+El contenedor utiliza una imagen del código; Rerun no reconstruye esa imagen.
+Pruebas dentro de Docker: docker build --target test -t edualert:test .
+
+La demostración funciona sin clave. Para usar API en Docker, copia .env.example
+a .env y completa la clave localmente; después recrea el contenedor.
+No se copia .env, secrets.toml, .venv ni el historial Git a la imagen.
+
+INTEGRACIÓN CONTINUA
+.github/workflows/ci.yml ejecuta pruebas, construye la imagen y arranca un
+contenedor temporal para verificar su endpoint de salud. Se activa con pushes
+y pull requests a development/main, o manualmente desde Actions.
+No publica una web ni una imagen en un registro. Automatiza pruebas y construcción.
+No necesita claves API: las pruebas usan simulaciones HTTP.
+Solo se ejecutará en GitHub cuando el usuario apruebe subir estos archivos.
+
+FUENTES DE DOCKER Y GITHUB ACTIONS
+https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/
+https://docs.github.com/en/actions/tutorials/build-and-test-code/python

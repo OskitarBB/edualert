@@ -1,0 +1,52 @@
+name: Pruebas y contenedor de EduAlert
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt
+      - name: Ejecutar pruebas sin llamadas de pago
+        run: python -m unittest discover -v
+
+  container:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Probar dentro de Docker
+        run: docker build --target test -t edualert:test .
+      - name: Construir imagen de ejecución
+        run: docker build --target runtime -t edualert:ci .
+      - name: Arrancar y comprobar salud del servicio
+        shell: bash
+        run: |
+          docker run -d --name edualert-ci -p 127.0.0.1:8502:8501 edualert:ci
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8502/_stcore/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs edualert-ci
+          exit 1
+      - name: Detener contenedor de prueba
+        if: always()
+        run: docker rm -f edualert-ci || true
