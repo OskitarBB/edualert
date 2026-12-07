@@ -1,4 +1,4 @@
-EDUALERT - ETAPA 1
+EDUALERT - ETAPA 2
 
 Aplicación local para analizar notas y asistencia de estudiantes simulados.
 
@@ -36,7 +36,30 @@ Ambos valores por debajo del mínimo: Prioritario.
 Ambos valores iguales o superiores al mínimo: Sin alerta.
 Los umbrales no representan normativa institucional ni predicen abandono.
 
+RECOMENDACIONES
+En el panel selecciona un estudiante con alerta y Generar recomendación.
+El modo predeterminado Demostración utiliza plantillas locales, sin IA ni costo.
+Puedes descargar la sugerencia como TXT; su origen queda identificado.
+Al cambiar estudiante, datos, umbrales, modelo o modo se elimina el resultado anterior.
+
+API REAL (OPCIONAL)
+1. Copia .streamlit/secrets.example.toml como .streamlit/secrets.toml.
+2. Completa OPENAI_API_KEY localmente. No pegues la clave en chats ni GitHub.
+3. Inicia la app desde esta carpeta; selecciona OpenAI API y genera la recomendación.
+También se admiten variables de entorno OPENAI_API_KEY y OPENAI_MODEL, con prioridad.
+Solo se envían nota, asistencia y umbrales a https://api.openai.com/v1/responses.
+El modelo predeterminado es gpt-4.1-mini. Puede configurarse según acceso de la cuenta.
+Una llamada por clic, sin reintentos automáticos; requiere saldo y conexión.
+Una descarga o cambio de filtro no vuelve a llamar a la API.
+Si falla la API, se muestra un error; no se reemplaza la respuesta con una simulación.
+La clasificación sigue dependiendo de reglas. El docente revisa las sugerencias.
+
 ESTADO
-Implementado: CSV, validación, automatización del análisis, panel y exportación.
-Pendiente: API de OpenAI, Docker, CI/CD, informe y presentación final.
-Esta versión no envía datos a servicios de IA.
+Implementado: CSV, validación, automatización, panel, exportación y recomendaciones.
+API preparada y probada con respuestas HTTP simuladas; falta validación con saldo real.
+Pendiente: Docker, CI/CD, informe y presentación final.
+La demostración NO es evidencia de uso real de IA para la rúbrica.
+
+DOCUMENTACIÓN CONSULTADA
+https://developers.openai.com/api/reference/resources/responses/methods/create
+https://developers.openai.com/api/docs/models/gpt-4.1-mini
