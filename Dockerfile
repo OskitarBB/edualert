@@ -7,6 +7,7 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 RUN useradd --create-home --uid 10001 edualert
 COPY --chown=edualert:edualert app.py analysis.py recommendations.py datos_ejemplo.csv ./
+COPY --chown=edualert:edualert .streamlit/config.toml .streamlit/config.toml
 USER edualert
 
 FROM base AS test

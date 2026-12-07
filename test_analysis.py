@@ -36,6 +36,9 @@ class AcademicRulesTest(unittest.TestCase):
         data = pd.read_csv(Path(__file__).parent / 'datos_ejemplo.csv')
         result = analyze(data)
         self.assertEqual(len(result), 30)
+        self.assertTrue(data.nombre.str.split().str.len().ge(2).all())
+        self.assertGreater(data.nota.nunique(), 15)
+        self.assertGreater(data.asistencia.nunique(), 20)
         self.assertEqual(result.estado.value_counts().to_dict(), {'Sin alerta': 15, 'Seguimiento': 10, 'Prioritario': 5})
         self.assertEqual(len(pd.read_csv(StringIO(result.to_csv(index=False)))), 30)
 

@@ -1,31 +1,31 @@
 estudiante_id,nombre,nota,asistencia
-EST001,Estudiante 01,14,85
-EST002,Estudiante 02,14,85
-EST003,Estudiante 03,14,85
-EST004,Estudiante 04,14,85
-EST005,Estudiante 05,14,85
-EST006,Estudiante 06,14,85
-EST007,Estudiante 07,14,85
-EST008,Estudiante 08,14,85
-EST009,Estudiante 09,14,85
-EST010,Estudiante 10,14,85
-EST011,Estudiante 11,14,85
-EST012,Estudiante 12,14,85
-EST013,Estudiante 13,14,85
-EST014,Estudiante 14,14,85
-EST015,Estudiante 15,14,85
-EST016,Estudiante 16,14,60
-EST017,Estudiante 17,14,60
-EST018,Estudiante 18,14,60
-EST019,Estudiante 19,14,60
-EST020,Estudiante 20,14,60
-EST021,Estudiante 21,9,85
-EST022,Estudiante 22,9,85
-EST023,Estudiante 23,9,85
-EST024,Estudiante 24,9,85
-EST025,Estudiante 25,9,85
-EST026,Estudiante 26,9,60
-EST027,Estudiante 27,9,60
-EST028,Estudiante 28,9,60
-EST029,Estudiante 29,9,60
-EST030,Estudiante 30,9,60
+EST001,Valeria Mendoza Rojas,18,96
+EST002,Diego Ramírez Torres,14,82
+EST003,Camila Flores Vega,16,91
+EST004,Mateo Castillo Ruiz,11,75
+EST005,Luciana Vargas León,19,100
+EST006,Sebastián Ríos Salas,15,88
+EST007,Mariana Paredes Díaz,17,94
+EST008,Nicolás Aguilar Soto,12,78
+EST009,Daniela Huamán Castro,16.5,93
+EST010,Adrián Salazar Peña,13,85
+EST011,Renata Cárdenas Silva,20,98
+EST012,Gabriel Navarro Cruz,11.5,70
+EST013,Isabella Quispe Ramos,18.5,97
+EST014,Joaquín Medina Paz,15.5,89
+EST015,Antonella Sánchez Luna,14.5,80
+EST016,Leonardo Cabrera Ortiz,17,65
+EST017,Paula Gutiérrez Acosta,13.5,68
+EST018,Thiago Espinoza Vidal,16,58
+EST019,Alessia Campos Arias,11,62
+EST020,Bruno Herrera Núñez,15,69
+EST021,Claudia Morales Reyes,10,92
+EST022,Emiliano Benítez Vera,8.5,83
+EST023,Florencia Suárez Molina,9,76
+EST024,Andrés Palomino Fuentes,10.5,95
+EST025,Regina Valdez Cueva,7,87
+EST026,Samuel Chávez Lozano,6,48
+EST027,Victoria Alvarado Rivas,9.5,64
+EST028,Fernando Delgado Meza,4,35
+EST029,Elena Carrasco Tapia,10,67
+EST030,Martín Villanueva Solís,8,55

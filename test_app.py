@@ -40,3 +40,16 @@ class RecommendationPanelTest(unittest.TestCase):
         app.number_input[1].set_value(0.0).run()
         self.assertFalse(app.exception)
         self.assertEqual(len(app.selectbox), 0)
+
+    def test_search_filters_cases_and_resets_recommendation(self):
+        app = self.app()
+        self.assertEqual(app.dataframe[0].value.iloc[0]['estado'], 'Prioritario')
+        app.button(key='generate_recommendation').click().run()
+        app.text_input(key='student_search').set_value('est017').run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.dataframe[0].value.estudiante_id.tolist(), ['EST017'])
+        self.assertIsNone(app.session_state['recommendation_result'])
+        app.text_input(key='student_search').set_value('sin coincidencias').run()
+        self.assertFalse(app.exception)
+        self.assertTrue(app.dataframe[0].value.empty)
+        self.assertEqual(len(app.selectbox), 0)
