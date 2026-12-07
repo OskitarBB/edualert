@@ -1,0 +1,42 @@
+EDUALERT - ETAPA 1
+
+Aplicación local para analizar notas y asistencia de estudiantes simulados.
+
+REQUISITO: Python 3.11 o posterior y conexión para instalar dependencias.
+
+INICIO EN WINDOWS
+1. Abre una terminal dentro de esta carpeta.
+2. Ejecuta: py -m venv .venv
+3. Ejecuta: .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+4. Ejecuta: .\.venv\Scripts\python.exe -m streamlit run app.py
+5. Abre http://localhost:8501 si no se abre automáticamente.
+Para detener la aplicación, pulsa Ctrl+C en la terminal.
+
+PRUEBAS
+.\.venv\Scripts\python.exe -m unittest -v
+
+DEMOSTRACIÓN
+1. Usa el ejemplo: hay 30 estudiantes ficticios.
+2. Con los umbrales 11 y 70 aparecen 15 sin alerta, 10 de seguimiento y 5 prioritarios.
+3. Modifica los umbrales y observa cómo cambian los resultados.
+4. Filtra los prioritarios y descarga el reporte.
+5. Descarga el ejemplo y cárgalo desde la opción Cargar mi CSV.
+6. Prueba una nota de 25: la aplicación debe rechazarla e indicar la fila.
+
+FORMATO CSV
+UTF-8, separado por comas, punto decimal. Columnas obligatorias:
+estudiante_id,nombre,nota,asistencia
+Un registro por estudiante, identificadores únicos, nota de 0 a 20,
+asistencia de 0 a 100. No se aceptan campos obligatorios vacíos.
+Columnas adicionales se ignoran. Se recomienda utilizar solo datos simulados.
+
+REGLAS
+Nota menor al mínimo o asistencia menor al mínimo: Seguimiento.
+Ambos valores por debajo del mínimo: Prioritario.
+Ambos valores iguales o superiores al mínimo: Sin alerta.
+Los umbrales no representan normativa institucional ni predicen abandono.
+
+ESTADO
+Implementado: CSV, validación, automatización del análisis, panel y exportación.
+Pendiente: API de OpenAI, Docker, CI/CD, informe y presentación final.
+Esta versión no envía datos a servicios de IA.
